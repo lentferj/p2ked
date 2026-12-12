@@ -637,12 +637,12 @@ truth and every tool reads its configuration from `pyproject.toml`.
 
 ### Versions
 
-The shared library's floor is `vinsynlib>=0.4.4`, declared in
+The shared library's floor is `vinsynlib>=0.6.0`, declared in
 `pyproject.toml` and mirrored in `p2ked/entry.py`'s `MINIMUM` and `SOURCE`.
 That is the family's current line and the release this project is developed
-and tested against — 0.4.4 being the first whose `KeyHints` honours the
-legend cap `p2ked/app.py` sets (`KeyHints.MAX_LINES = 4`). `vinsynlib` is a
-published index dependency, so it is not repeated in `requirements-dev.txt`;
+and tested against. It carries the `KeyHints` legend cap that `p2ked/app.py`
+relies on (`KeyHints.MAX_LINES = 4`). `vinsynlib` is a published index
+dependency, so it is not repeated in `requirements-dev.txt`;
 `pip-audit` renders it from `pyproject.toml`, and the lockfile pins only the
 tools run by `make check`.
 

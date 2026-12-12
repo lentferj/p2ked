@@ -41,7 +41,7 @@ from __future__ import annotations
 import sys
 
 #: The minimum this project is developed and tested against. Published
-#: since 0.2.0; ``0.4.4`` is the family's current line and the one the
+#: since 0.2.0; ``0.6.0`` is the family's current line and the one the
 #: suite here was validated against when the pin was raised.
 #:
 #: Raised from 0.4.1 in one step: 0.4.1 carries the undo seam's ``plan``
@@ -55,11 +55,11 @@ import sys
 #: the undo gap, or at the import itself for the build/report ones. The
 #: rest of the call surface p2ked uses resolved on 0.2.0 and is not a gap
 #: in its own right.
-MINIMUM = (0, 4, 4)
+MINIMUM = (0, 6, 0)
 
 #: Where to get it. On PyPI since 0.2.0; the floor is the release this
 #: project is developed and tested against (see MINIMUM).
-SOURCE = "vinsynlib>=0.4.4"
+SOURCE = "vinsynlib>=0.6.0"
 
 
 def _release_parts(version: str, width: int) -> tuple[int, ...] | None:

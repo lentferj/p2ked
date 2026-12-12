@@ -16,10 +16,10 @@ dependencies = [
     # declared rather than relied on transitively through textual. deptry
     # reports DEP003 without this.
     "rich>=14.2",
-    # 0.4.4 is the first release whose KeyHints caps the legend at
-    # MAX_LINES; p2ked/app.py raises that cap, so the floor is the release
-    # that honours it. Mirrored in p2ked/entry.py's MINIMUM.
-    "vinsynlib>=0.4.4",
+    # 0.6.0 is the current release. It carries the KeyHints legend cap
+    # introduced in 0.4.4, which p2ked/app.py relies on. Mirrored in
+    # p2ked/entry.py's MINIMUM.
+    "vinsynlib>=0.6.0",
 ]
 
 [project.optional-dependencies]
@@ -96,10 +96,10 @@ ignore = [
 max-complexity = 10
 
 [tool.ruff.lint.isort]
-# vinsynlib is a sibling checkout rather than a published package, so ruff
-# cannot tell that it is ours and not third-party. Saying so keeps the
-# import block in one piece instead of splitting the family's code away from
-# this project's.
+# vinsynlib is this family's shared library, developed alongside this
+# project rather than vendored from an index, so ruff cannot tell that it
+# is ours and not third-party. Saying so keeps the import block in one
+# piece instead of splitting the family's code away from this project's.
 known-first-party = ["p2k", "p2ked", "vinsynlib"]
 
 [tool.ruff.lint.per-file-ignores]

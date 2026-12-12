@@ -27,9 +27,9 @@ REQUIRED_BITS = (
     "vinsynlib",
     "pip install",
     # The floor is spelled out rather than read from entry.MINIMUM: this is
-    # what pins it. 0.4.4 is the first release whose KeyHints honours the
-    # legend cap p2ked/app.py sets.
-    "vinsynlib>=0.4.4",
+    # what pins it. 0.6.0 carries the KeyHints legend cap p2ked/app.py
+    # relies on.
+    "vinsynlib>=0.6.0",
 )
 
 
@@ -80,8 +80,8 @@ def test_an_older_library_is_named_rather_than_ignored(
     monkeypatch.setattr(vinsynlib, "__version__", "0.0.9")
     problem = entry._diagnose("p2ked")
     assert problem is not None
-    # The wanted version is the floor, which the legend cap moved to 0.4.4.
-    assert "0.4.4" in problem
+    # The wanted version is the floor. 0.6.0 carries the legend cap.
+    assert "0.6.0" in problem
     assert "0.0.9" in problem
 
 
