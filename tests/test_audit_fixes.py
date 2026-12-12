@@ -249,12 +249,19 @@ class TestSplitAcceptsEitherForm:
             "XLEAD2-1" in store
 
 
+class _QuietNames(DemoDevice):
+    """A unit that sends no names, so the manual adopt is the only source."""
+
+    def read_bank_names(self, *args, **kwargs):
+        return {}
+
+
 class TestNamesReachTheFavouritesWhenTheUnitSuppliesThem:
     """Item 28. refresh_names existed, documented for this, never called."""
 
     async def test_reading_a_bank_relabels_its_favourites(self, tmp_path):
         store = fav.Favorites(str(tmp_path / "f.db"))
-        app = P2kedApp(DemoDevice(), catalog=cat.empty(), favorites=store)
+        app = P2kedApp(_QuietNames(), catalog=cat.empty(), favorites=store)
         async with app.run_test() as pilot:
             await pilot.pause()
             store.add("USER-0", 0, name="")
