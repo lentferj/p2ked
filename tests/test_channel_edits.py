@@ -1053,6 +1053,9 @@ class TestOneTimelineOverBothKinds:
     async def test_Z_takes_both_kinds_newest_first(self, app):
         async with app.run_test() as pilot:
             await pilot.pause()
+            # Settled first: arming the gate is refused while the launch's
+            # auto-read owns the wire.
+            await _wait_for(pilot, lambda: not app._busy)
             await pilot.press("w")
             app._apply_master_edit(m.Parameter.MASTER_TRANSPOSE, 5)
             await _wait_for(pilot, lambda: not app._busy)
